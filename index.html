@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Questionário — Paróquia de Nossa Senhora da Conceição</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Paróquia de Nossa Senhora da Conceição</h1>
+    <p class="subtitle">Levantamento por bairro/comunidade</p>
+  </header>
+
+  <form id="questionario" novalidate>
+
+    <fieldset id="fieldset-entrevistador">
+      <legend>Identificação</legend>
+      <label for="entrevistador">Nome de quem está preenchendo *</label>
+      <input type="text" id="entrevistador" name="entrevistador" required autocomplete="name">
+      <p class="erro" id="erro-entrevistador"></p>
+    </fieldset>
+
+    <fieldset id="fieldset-form" disabled>
+
+      <fieldset>
+        <legend>Endereço</legend>
+
+        <label for="bairro">Bairro/Comunidade *</label>
+        <select id="bairro" name="bairro" required>
+          <option value="" disabled selected>Selecione o bairro</option>
+          <option value="Barro Vermelho">Barro Vermelho</option>
+          <option value="Bela Vista">Bela Vista</option>
+          <option value="Centro">Centro</option>
+          <option value="Cinco Bocas">Cinco Bocas</option>
+          <option value="Conjunto Camurupim">Conjunto Camurupim</option>
+          <option value="João de Barro">João de Barro</option>
+          <option value="Loteamento Guararapes">Loteamento Guararapes</option>
+          <option value="Loteamento São José">Loteamento São José</option>
+          <option value="Luiz Varella (COHAB)">Luiz Varella (COHAB)</option>
+          <option value="Maninho Barretto">Maninho Barretto</option>
+          <option value="Nova Ceará-Mirim">Nova Ceará-Mirim</option>
+          <option value="Nova Conquista">Nova Conquista</option>
+          <option value="Nova Descoberta">Nova Descoberta</option>
+          <option value="Novo Horizonte">Novo Horizonte</option>
+          <option value="Novos Tempos">Novos Tempos</option>
+          <option value="Paraíba">Paraíba</option>
+          <option value="Passa e Fica">Passa e Fica</option>
+          <option value="Planalto">Planalto</option>
+          <option value="Residencial Otávio Praxedes">Residencial Otávio Praxedes</option>
+          <option value="Santa Águeda">Santa Águeda</option>
+          <option value="São Geraldo">São Geraldo</option>
+          <option value="Terra da Santa">Terra da Santa</option>
+          <option value="Vale do Amanhecer">Vale do Amanhecer</option>
+          <option value="Verdes Canaviais">Verdes Canaviais</option>
+          <option value="Outro">Outro (não listado)</option>
+        </select>
+        <div id="campo-bairro-outro" hidden>
+          <label for="bairroOutro">Qual bairro? *</label>
+          <input type="text" id="bairroOutro" name="bairroOutro">
+        </div>
+        <p class="erro" id="erro-bairro"></p>
+
+        <label for="rua">Rua *</label>
+        <input type="text" id="rua" name="rua" required>
+        <p class="erro" id="erro-rua"></p>
+
+        <label for="numero">Nº *</label>
+        <input type="text" id="numero" name="numero" required>
+        <p class="erro" id="erro-numero"></p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Moradores</legend>
+
+        <label for="moradores">Quantos moradores *</label>
+        <input type="number" id="moradores" name="moradores" min="0" required>
+
+        <label for="catolicos">Católicos</label>
+        <input type="number" id="catolicos" name="catolicos" min="0" value="0">
+
+        <label for="evangelicos">Evangélicos</label>
+        <input type="number" id="evangelicos" name="evangelicos" min="0" value="0">
+
+        <label for="outros">Outros</label>
+        <input type="number" id="outros" name="outros" min="0" value="0">
+
+        <label for="semReligiao">Sem religião</label>
+        <input type="number" id="semReligiao" name="semReligiao" min="0" value="0">
+
+        <p class="contador" id="contador-religiao"></p>
+        <p class="erro" id="erro-religiao"></p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Participam da Missa</legend>
+        <label class="radio"><input type="radio" name="participacaoMissa" value="Frequentemente" required> Frequentemente</label>
+        <label class="radio"><input type="radio" name="participacaoMissa" value="Raramente"> Raramente</label>
+        <label class="radio"><input type="radio" name="participacaoMissa" value="Nunca"> Nunca</label>
+        <p class="erro" id="erro-participacaoMissa"></p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Todos são batizados?</legend>
+        <label class="radio"><input type="radio" name="todosBatizados" value="Sim" required> Sim</label>
+        <label class="radio"><input type="radio" name="todosBatizados" value="Nao"> Não</label>
+        <p class="erro" id="erro-todosBatizados"></p>
+
+        <div class="lista-pessoas" id="lista-naoBatizados" hidden>
+          <p>Quem não é batizado? (nome e idade)</p>
+          <div class="lista-itens" id="itens-naoBatizados"></div>
+          <button type="button" class="btn-add" data-lista="naoBatizados">+ Adicionar pessoa</button>
+          <p class="erro" id="erro-naoBatizados"></p>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Todos fizeram a 1ª Comunhão?</legend>
+        <label class="radio"><input type="radio" name="todosComunhao" value="Sim" required> Sim</label>
+        <label class="radio"><input type="radio" name="todosComunhao" value="Nao"> Não</label>
+        <p class="erro" id="erro-todosComunhao"></p>
+
+        <div class="lista-pessoas" id="lista-semComunhao" hidden>
+          <p>Quem não fez a 1ª Comunhão? (nome e idade)</p>
+          <div class="lista-itens" id="itens-semComunhao"></div>
+          <button type="button" class="btn-add" data-lista="semComunhao">+ Adicionar pessoa</button>
+          <p class="erro" id="erro-semComunhao"></p>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Todos fizeram a Crisma?</legend>
+        <label class="radio"><input type="radio" name="todosCrisma" value="Sim" required> Sim</label>
+        <label class="radio"><input type="radio" name="todosCrisma" value="Nao"> Não</label>
+        <p class="erro" id="erro-todosCrisma"></p>
+
+        <div class="lista-pessoas" id="lista-semCrisma" hidden>
+          <p>Quem não é crismado? (nome e idade)</p>
+          <div class="lista-itens" id="itens-semCrisma"></div>
+          <button type="button" class="btn-add" data-lista="semCrisma">+ Adicionar pessoa</button>
+          <p class="erro" id="erro-semCrisma"></p>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Casamento</legend>
+        <label class="radio"><input type="radio" name="casamento" value="Civil" required> Civil</label>
+        <label class="radio"><input type="radio" name="casamento" value="Religioso"> Religioso</label>
+        <label class="radio"><input type="radio" name="casamento" value="Outro"> Outro</label>
+        <p class="erro" id="erro-casamento"></p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Alguém da família participa de alguma pastoral da Igreja?</legend>
+        <label class="radio"><input type="radio" name="participaPastoral" value="Sim" required> Sim</label>
+        <label class="radio"><input type="radio" name="participaPastoral" value="Nao"> Não</label>
+        <p class="erro" id="erro-participaPastoral"></p>
+
+        <div id="campo-pastoral" hidden>
+          <label for="qualPastoral">Qual pastoral e quem? *</label>
+          <input type="text" id="qualPastoral" name="qualPastoral">
+          <p class="erro" id="erro-qualPastoral"></p>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Tem algum idoso, cadeirante ou alguém que não tem condições de ir à Igreja?</legend>
+        <label class="radio"><input type="radio" name="temIdosoImpossibilitado" value="Sim" required> Sim</label>
+        <label class="radio"><input type="radio" name="temIdosoImpossibilitado" value="Nao"> Não</label>
+        <p class="erro" id="erro-temIdosoImpossibilitado"></p>
+
+        <div id="campo-ministro" hidden>
+          <p>É acompanhado por algum Ministro da Comunhão?</p>
+          <label class="radio"><input type="radio" name="acompanhadoMinistro" value="Sim"> Sim</label>
+          <label class="radio"><input type="radio" name="acompanhadoMinistro" value="Nao"> Não</label>
+          <p class="erro" id="erro-acompanhadoMinistro"></p>
+        </div>
+      </fieldset>
+
+      <p class="erro-geral" id="erro-geral"></p>
+      <button type="submit" id="btn-enviar">Enviar</button>
+      <p class="status" id="status-envio"></p>
+    </fieldset>
+  </form>
+</div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
