@@ -40,9 +40,8 @@ qualquer momento).
 
 ### 3. Conectar o formulário à planilha
 
-A URL do Web App fica num arquivo `config.js`, que **não é versionado no
-git** (está no `.gitignore`) — assim a URL não fica hardcoded no código
-nem exposta publicamente no repositório.
+A URL do Web App fica num arquivo `config.js`, separado de `app.js` para
+não misturar configuração com lógica.
 
 1. Copie o arquivo de exemplo:
    ```bash
@@ -53,22 +52,26 @@ nem exposta publicamente no repositório.
    window.APPS_SCRIPT_URL = "COLE_AQUI_A_URL_DO_SEU_WEB_APP";
    ```
    pela URL copiada no passo anterior.
-3. Salve o arquivo. `index.html` já carrega `config.js` antes de `app.js`.
+3. Salve o arquivo e **commite `config.js` normalmente** — `index.html`
+   já carrega `config.js` antes de `app.js`.
 
-> Nota: como este é um site 100% estático (sem servidor/build), não é
-> possível ler um `.env` diretamente no navegador — `config.js` cumpre o
-> mesmo papel (segredo fora do controle de versão, com um `.example` como
-> modelo).
+> Nota sobre segurança: essa URL **não é um segredo** — como o
+> formulário roda no navegador de quem preenche, qualquer pessoa que
+> acessa o site consegue ver essa URL pelo DevTools/aba Network, esteja
+> ela no código-fonte ou não. Por isso `config.js` é versionado como
+> qualquer outro arquivo: não há proteção real em escondê-la do
+> repositório, e escondê-la só quebraria o deploy em hosts estáticos
+> como o GitHub Pages (que não injeta segredos em tempo de build sem
+> configuração extra). A separação em `config.js` existe só por
+> organização, não por sigilo.
 
 ### 4. Publicar/hospedar o formulário
 
 Como é só HTML/CSS/JS estático, qualquer opção gratuita funciona:
 
-- **GitHub Pages**: suba este repositório no GitHub e ative Pages nas
-  configurações do repositório (branch `main`, pasta raiz). Lembre-se de
-  que `config.js` não vai para o repositório — em hosts como o GitHub
-  Pages, suba esse arquivo manualmente (ou configure um secret/step de
-  build que o gere) já que ele fica de fora do git.
+- **GitHub Pages**: suba este repositório no GitHub (incluindo
+  `config.js` já preenchido) e ative Pages nas configurações do
+  repositório (branch `main`, pasta raiz).
 - **Google Sites / Drive**: também é possível hospedar arquivos estáticos
   simples em outros serviços gratuitos.
 
